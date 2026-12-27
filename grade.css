@@ -1,0 +1,11 @@
+/* 앱 없이 채점하는 페이지 (v2.9.0): 앱 화면의 위·아래 막대가 없으므로 그만큼의 여백과 고정 위치만 바꾼다 */
+body{padding:0}
+#g{max-width:1040px;margin:0 auto;padding:calc(20px + var(--sat)) 16px calc(24px + var(--sab))}
+.nostrip{top:0}
+.summary-bar{bottom:0;padding-bottom:calc(12px + var(--sab))}
+.gs{display:flex;align-items:baseline;gap:10px;margin:18px 0 2px}.gs b{font-size:52px;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.gs span{color:var(--sub);font-size:16px}
+.gr{border-top:1px solid var(--line);padding:18px 0}.gr h3{margin:0 0 8px;font-size:16px}.gr h3 small{font-weight:500;color:var(--sub);margin-left:6px}
+.gr .my{margin:10px 0 0;color:var(--ink2)}.gr summary{min-height:44px;display:flex;align-items:center;color:var(--pri);font-weight:650;cursor:pointer}
+.gr .ch{display:grid;gap:4px;margin:8px 0 0;padding:0;list-style:none}.gr img,.gr svg{max-width:100%}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.act .btn{min-height:46px}
+.gr .ox button{width:56px;height:46px}
