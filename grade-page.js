@@ -1,4 +1,4 @@
-import { readSheet, restoreItems, QR_HEAD } from './js/qr.js';
+import { readSheet, restoreItems, packAnswers, QR_HEAD } from './js/qr.js';
 import { gradeDetail, VERDICT_LABEL } from './js/grade.js';
 import { esc, rich, renderMath, figureHtml } from './js/render.js';
 import { assignPoints } from './js/paper.js';
@@ -86,11 +86,12 @@ function open() {
             return;
         } S.done = true; S.fix = {}; save(); result(); scrollTo(0, 0); };
     }
+    const byNo = o => Object.fromEntries(ps.map((_, i) => [no[i], o[i]]).filter(([, v]) => v != null && v !== ''));
     function result() {
         const O = S.mode === 'ox', R = ps.map((p, i) => { const v = S.a[i], h = has(i), d = O ? { ok: S.m[i] === 'o', verdict: S.m[i] === 'o' ? 'correct' : 'wrong' } : !h ? { ok: false, verdict: 'blank' } : p.choices?.length ? { ok: v === right(p), verdict: v === right(p) ? 'correct' : 'wrong' } : gradeDetail(p, v); const wait = d.verdict === 'manual' && !S.fix[i]; return { i, p, ok: S.fix[i] ? S.fix[i] === 'o' : !!d.ok, wait, manual: d.verdict === 'manual', label: VERDICT_LABEL[d.verdict] || '', my: O || !h ? '' : p.choices?.length ? C5[v] : String(v) }; });
         const good = R.filter(r => r.ok && !r.wait), wait = R.filter(r => r.wait), bad = R.filter(r => !r.ok || r.manual), sum = pts && Math.round(good.reduce((a, r) => a + pts[r.i], 0) * 10) / 10, essay = R.some(r => r.p.qtype === '서술형');
         G.innerHTML = `${head}<div class="gs"><b>${good.length}</b><span>/ ${ps.length}문항 맞음${pts ? ` · ${sum}점` : ''}</span></div><p class="muted" role="status">${wait.length ? `${wait.map(r => no[r.i]).join(', ')}번은 자동으로 판단하지 못했어요. 정답과 견주어 O·X를 눌러 주세요. ` : ''}${essay && !O ? '서술형은 마지막 답만 확인했어요. ' : ''}이 결과는 이 휴대폰에만 남아요.</p>
-      <div class="act"><button type="button" class="btn pri" id="re">답 고치기</button><button type="button" class="btn" id="new">처음부터 다시</button>${/Android/i.test(navigator.userAgent) ? `<a class="btn" href="mathbank://s/${esc(d)}">앱으로 채점하기</a>` : ''}</div>
+      <div class="act"><button type="button" class="btn pri" id="re">답 고치기</button><button type="button" class="btn" id="new">처음부터 다시</button>${/Android/i.test(navigator.userAgent) ? `<a class="btn" href="mathbank://s/${esc(d + packAnswers({ mode: S.mode, a: byNo(S.a), m: byNo(S.m) }))}">앱에 기록하기</a>` : ''}</div>
       ${bad.length ? bad.map(r => `<section class="gr" data-i="${r.i}"><h3>${no[r.i]}번 <small>${r.wait ? '직접 확인' : r.ok ? '맞음' : r.label || '오답'}</small></h3><div>${rich(r.p.body)}</div>${figs(r.p)}${r.p.choices?.length ? `<ul class="ch">${r.p.choices.map((c, k) => `<li>${C5[k]} ${rich(c)}</li>`).join('')}</ul>` : ''}<p class="my">${r.my ? `내 답 <b>${esc(r.my)}</b> · ` : ''}정답 <b>${rich(r.p.answer)}</b></p>${r.manual ? ox(r.i, S.fix[r.i]) : ''}${r.p.solutions?.[0]?.body ? `<details><summary>풀이 보기</summary><div>${rich(r.p.solutions[0].body)}</div></details>` : ''}</section>`).join('') : '<p><b>모두 맞았어요.</b></p>'}`;
         renderMath(G);
         $('#re').onclick = () => { S.done = false; save(); form(); scrollTo(0, 0); };

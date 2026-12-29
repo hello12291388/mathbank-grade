@@ -443,3 +443,22 @@ label.btn{cursor:pointer}
 @media (min-width:1000px){.bank-list{columns:2;column-gap:44px}.bank-list .h-label{break-after:avoid;margin-top:0!important;padding-top:20px}.bank-list .trow{break-inside:avoid}.bank-top{max-width:760px}}
 @media (min-width:1100px){.quick-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start}.quick-wrap .quickmake{max-width:none;margin:0}.q-live{display:block;position:sticky;top:calc(72px + var(--sat));max-height:calc(100vh - 96px);overflow:auto;border-left:1px solid var(--line2);padding:0 4px 24px 32px}.q-live .pv-head{padding-right:0}.q-live .pv-tables{grid-template-columns:1fr}#qPrev{display:none}}
 @media (max-width:359px){.scope{flex-wrap:wrap}.scope .btn{max-width:none;width:100%}}
+
+
+.ms-key{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.ms{font-size:13px;font-weight:650;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.none{--mb:var(--card);--mi:var(--sub);--ml:var(--line)}.measuring{--mb:#E4E9F1;--mi:#334155;--ml:#94A3B8}.s1{--mb:#B91C1C;--mi:#fff;--ml:#B91C1C}.s2{--mb:#F8B4A0;--mi:#5F1508;--ml:#E58A70}.s3{--mb:#FBE08A;--mi:#4A3500;--ml:#E3C14E}.s4{--mb:#BBD2FE;--mi:#122E6B;--ml:#8FB3F8}.s5{--mb:#1D4ED8;--mi:#fff;--ml:#1D4ED8}
+.ms,.un{background:var(--mb);color:var(--mi);border:1px solid var(--ml)}.ms.none,.un.none{border-style:dashed}
+.umap{position:relative}.umap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.umap path{fill:none;stroke:var(--sub);stroke-width:1.75;opacity:.5}
+.ul{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:28px 10px;margin-bottom:34px}.un{flex:0 1 158px;min-width:96px;min-height:84px;padding:9px 10px;border-radius:12px;text-align:left;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit}
+.un small{font-size:12.5px;opacity:.85}.un b{font-size:15px;font-weight:700;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}.un em{font-style:normal;font-size:13px;margin-top:auto;font-variant-numeric:tabular-nums}.un:active{transform:scale(.98)}
+.rel{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line2)}.rel .linkbtn{text-decoration:none;flex:1;min-width:0;min-height:44px;text-align:left;color:inherit;font:inherit}.rel .linkbtn b{display:block;font-weight:650}.rel .linkbtn small{color:var(--sub);font-size:14px}.rel .btn{flex:none;min-height:44px}
+@media (min-width:900px){.chk{max-width:760px}.un{flex-basis:190px}}
+.mrow .ms{margin-left:8px;font-size:12.5px;padding:2px 7px}
+
+.linkbtn.inl{display:inline;color:var(--pri);font:inherit;font-weight:650;padding:4px 0}.few{color:var(--bad);font-weight:650}.cs-st{font-size:13.5px;font-weight:650;color:var(--sub);white-space:nowrap}.cs-st.level,.cs-st.test{color:var(--pri)}.cs-st.done{color:var(--ink)}
+.cs{list-style:none;margin:14px 0 0;padding:0}.cs li{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line2);color:var(--sub)}.cs li i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700}.cs li b{display:block}.cs li small{font-size:14px}.cs .on,.cs .done{color:var(--ink)}.cs .on i{border-color:var(--pri);color:var(--pri)}.cs .done i{background:var(--pri);border-color:var(--pri);color:#fff}.cs .btn{min-height:44px;flex:none}
+.gs2{display:flex;align-items:baseline;gap:6px}.gs2 b{font-size:46px;line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.gs2 span{color:var(--sub)}
+.my-lv{flex-wrap:nowrap;margin-top:4px}.my-lv .btn{flex:none;min-height:44px}.pb{font-weight:650;color:var(--ink2)}.pb.hard{color:var(--bad)}.pb.easy{color:var(--pri)}
+.goal-l{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;background:none;border:0;padding:4px 0;font:inherit;font-size:14.5px;color:var(--sub);cursor:pointer}.goal-l .bar{flex:1;height:8px;border-radius:4px;background:var(--line2);overflow:hidden}.goal-l .bar i{display:block;height:100%;background:var(--pri);border-radius:4px}.goal-l b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cal i.g{position:relative;overflow:hidden;color:var(--ink)}.cal i.g::before{content:'';position:absolute;inset:0;background:var(--pri);opacity:var(--a)}.cal i.g span{position:relative}.cal i.g.dk{color:#fff}
+button.trow{width:100%;background:none;border:0;border-bottom:1px solid var(--line2);font:inherit;text-align:left;cursor:pointer}

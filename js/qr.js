@@ -1,7 +1,7 @@
 const qrcode = null;
 import { fromGenId } from './generator.js';
 import { sigOf } from './dedupe.js';
-export const WEB = { url: '' };
+export const WEB = { url: 'https://hello12291388.github.io/mathbank-grade/' };
 export const QR_HEAD = 'MATHBANK://S/', QR_MAX = 60;
 const A32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', VAR = ['rep', 'twin', 'sim', 'adv', 'calc'];
 export const hash32 = s => { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(String(s))) {
@@ -91,7 +91,7 @@ export function packSheet(sh, getP) {
     return (WEB.url && full ? `${WEB.url}#` : QR_HEAD) + b32([...a, c >> 8, c & 255]);
 }
 export function readSheet(text) {
-    let t = String(text || '').trim().toUpperCase();
+    let t = String(text || '').trim().replace(/\?A=.*$/is, '').toUpperCase();
     const web = WEB.url && `${WEB.url}#`.toUpperCase();
     if (web && t.startsWith(web))
         t = QR_HEAD + t.slice(web.length);
@@ -125,6 +125,29 @@ export function readSheet(text) {
     return { sid, name, tag, points, n, key, full, items };
 }
 export const sheetKey = (sh, getP) => hash32(sh.items.map(i => getP(i.pid)).filter(Boolean).map(p => p.id).join());
+const b64u = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export const ANS = '?A=';
+export const packAnswers = ({ mode, a = {}, m = {} }) => ANS + b64u(JSON.stringify(mode === 'ox' ? { m } : { a }));
+export function readAnswers(text) {
+    const i = String(text || '').search(/\?A=/i);
+    if (i < 0)
+        return null;
+    let o;
+    try {
+        const t = text.slice(i + 3);
+        if (t.length > 8000)
+            return null;
+        o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+    }
+    catch {
+        return null;
+    }
+    if (!o || typeof o !== 'object')
+        return null;
+    const pick = (x, f) => Object.fromEntries(Object.entries(x && typeof x === 'object' ? x : {}).filter(([k, v]) => /^[1-9]\d?$/.test(k) && +k <= QR_MAX && f(v)));
+    const mode = o.m ? 'ox' : 'ans', r = { mode, a: pick(o.a, v => (Number.isInteger(v) && v >= 0 && v < 5) || (typeof v === 'string' && v.trim() && v.length <= 60)), m: pick(o.m, v => v === 'o' || v === 'x') };
+    return Object.keys(mode === 'ox' ? r.m : r.a).length ? r : null;
+}
 export function restoreItems(x, problems) {
     const byHash = new Map();
     let ready = false;
